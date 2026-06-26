@@ -94,6 +94,15 @@ public class OrderService {
         Order savedOrder = orderRepository.save(order);
         log.info("Order created successfully");
 
+
+        log.info("Updating for Stock product..." );
+        for (OrderItem item : savedOrder.getItems()) {
+            log.info("Updating stock Quantity for product{}",item.getProductName());
+            externalServiceClient.updateStockQuantity(
+                    Long.valueOf(item.getProductId()),
+                    item.getQuantity());
+        }
+
         return mapToOrderResponseDTO(savedOrder);
     }
 
@@ -139,8 +148,10 @@ public class OrderService {
 
         //Decrease Stock Quantity after Order Placed */
 
+        externalServiceClient.clearCart(String.valueOf(userId));
+        //cart.getItems().clear();
 
-        cart.getItems().clear();
+
         //cartRepository.save(cart);
         return responseDTO;
 
@@ -171,12 +182,16 @@ public class OrderService {
         order.setStatus(OrderStatus.CANCELLED);
 
 
-//        for (OrderItem item : order.getItems()) {
-//            Product product = item.getProduct();
-//            product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
-//            productRepository.save(product);
-//        }
+
         Order cancelledOrder = orderRepository.save(order);
+
+
+        for (OrderItem item : order.getItems()) {
+            externalServiceClient.restoreStockQuantity(
+                    item.getProductId(),item.getQuantity()
+            );
+
+        }
         return mapToOrderResponseDTO(cancelledOrder);
     }
 

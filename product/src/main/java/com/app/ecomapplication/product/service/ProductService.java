@@ -83,4 +83,31 @@ public class ProductService {
                 .map(productMapper::toProductResponse)
                 .toList();
     }
+
+    public void updateStock(Long productId, Integer quantity) {
+
+        Product product = productRepository.findById(productId).orElseThrow(
+                () -> new RuntimeException("Product Not found")
+        );
+        if (product.getStockQuantity()<quantity){
+            throw new RuntimeException("Insufficient stock");
+        }
+        product.setStockQuantity(product.getStockQuantity()-quantity);
+        productRepository.save(product);
+
+
+
+
+    }
+
+    public void restoreStock(Long productId, Integer quantity) {
+
+        Product product = productRepository.findById(productId).orElseThrow(
+                () -> new RuntimeException("Product Not found")
+        );
+        
+        product.setStockQuantity(product.getStockQuantity()+quantity);
+        productRepository.save(product);
+
+    }
 }
