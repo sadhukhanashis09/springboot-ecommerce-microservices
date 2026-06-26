@@ -59,8 +59,13 @@ public class ExternalServiceClient {
             log.error("Error calling Product Service for userId: {}", productId, e);
             return null;
         }
-
     }
+    public void updateStockQuantity(Long productId,Integer quantity){
+        String url = ProductServiceUrl + "/{productId}/stock?quantity={quantity}";
+        restTemplate.put(url,null,productId,quantity);
+        log.info("Stock updated for product {}", productId);
+    }
+
     public CartDTO getCartByUserId(String userId){
         try{
             log.debug("Calling Cart Service for userId: {}", userId);
@@ -80,9 +85,15 @@ public class ExternalServiceClient {
     }
 
     public void clearCart (String userId){
-        log.debug("Calling Cart Service for userId: {}", userId);
+        log.debug("Calling Cart Service for userId to clear cart: {}", userId);
         String url = cartServiceUrl+"/clear-cart/{userId}";
         restTemplate.delete(url,userId);
         log.info("Cart cleared successfully for userId: {}", userId);
+    }
+
+    public void restoreStockQuantity(String productId, Integer quantity) {
+        String url = ProductServiceUrl + "/{productId}/restoreStock?quantity={quantity}";
+        restTemplate.put(url,null,productId,quantity);
+        log.info("Stock restored for product {}", productId);
     }
 }

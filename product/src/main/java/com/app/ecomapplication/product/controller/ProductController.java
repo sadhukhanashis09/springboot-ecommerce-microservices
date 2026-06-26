@@ -4,6 +4,7 @@ package com.app.ecomapplication.product.controller;
 import com.app.ecomapplication.product.dto.ProductRequestDTO;
 import com.app.ecomapplication.product.dto.ProductResponseDTO;
 import com.app.ecomapplication.product.service.ProductService;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -84,5 +85,21 @@ public class ProductController {
             return ResponseEntity.ok("Product deleted Successfully");
         }
         return ResponseEntity.notFound().build();
+    }
+    @PutMapping("/{productId}/stock")
+    public ResponseEntity<Void> updateStock(@PathVariable Long productId,
+        @RequestParam Integer quantity){
+
+        productService.updateStock(productId,quantity);
+        return ResponseEntity.noContent().build();
+
+    }
+    @PutMapping("/{productId}/restoreStock")
+    public ResponseEntity<Void> restoreStock(@PathVariable Long productId,
+                                            @RequestParam Integer quantity){
+
+        productService.restoreStock(productId,quantity);
+        return ResponseEntity.noContent().build();
+
     }
 }
