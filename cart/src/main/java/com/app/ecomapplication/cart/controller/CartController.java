@@ -31,8 +31,8 @@ public class CartController {
         CartResponseDTO response = cartService.getCartItems(userId);
         return ResponseEntity.ok(response);
     }
-
-    @DeleteMapping("/api/cart/item/{productId}")
+    //Delete OR remove Cart Item
+    @DeleteMapping("/item/{productId}")
     public ResponseEntity<Void> deleteCartItem(
             @RequestHeader("X-User-Id") String userId,
             @PathVariable("productId") String productId
@@ -43,6 +43,11 @@ public class CartController {
                 ? ResponseEntity.noContent().build()   // 204 No Content
                 : ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // 404 Not Found
     }
-
+    //Clear Cart Post Checkout order
+    @DeleteMapping("/clear-cart/{userId}")
+    public ResponseEntity<Void> clearCart(@PathVariable String userId){
+        cartService.clearCart(userId);
+        return ResponseEntity.noContent().build();
+    }
 
 }

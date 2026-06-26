@@ -155,6 +155,16 @@ public class CartService {
         log.info("Cart item deleted successfully");
         return true;
     }
+
+    public void clearCart(String userId) {
+        Cart cart = cartRepository.findByUserId(Long.valueOf(userId)).orElseThrow(
+                ()-> new RuntimeException("Cart Not found")
+        );
+        cart.getItems().clear();
+        cartRepository.save(cart);
+        log.info("Cart cleared successfully for userId: {}", userId);
+
+    }
 }
 
 

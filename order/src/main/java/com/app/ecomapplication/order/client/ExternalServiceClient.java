@@ -7,10 +7,11 @@ import org.slf4j.LoggerFactory;
 
 import  org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Configuration;
+
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;;
 
-@Configuration
+@Component
 public class ExternalServiceClient {
     private static final Logger log = LoggerFactory.getLogger(ExternalServiceClient.class);
     private final RestTemplate restTemplate;
@@ -76,5 +77,12 @@ public class ExternalServiceClient {
             log.error("Error calling User Service for userId: {}", userId, e);
             return null;
         }
+    }
+
+    public void clearCart (String userId){
+        log.debug("Calling Cart Service for userId: {}", userId);
+        String url = cartServiceUrl+"/clear-cart/{userId}";
+        restTemplate.delete(url,userId);
+        log.info("Cart cleared successfully for userId: {}", userId);
     }
 }

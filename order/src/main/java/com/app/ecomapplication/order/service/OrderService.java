@@ -139,8 +139,9 @@ public class OrderService {
 
         //Decrease Stock Quantity after Order Placed */
 
+        externalServiceClient.clearCart(String.valueOf(userId));
+        //cart.getItems().clear();
 
-        cart.getItems().clear();
         //cartRepository.save(cart);
         return responseDTO;
 
