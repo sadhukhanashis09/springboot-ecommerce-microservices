@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: cart-service
+  datasource:
+    url: jdbc:postgresql://db:5432/cart_db
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+server:
+  port: 8083
+services:
+  user-service:
+    url: http://user-service:8081/api/users
+
+  product-service:
+    url: http://product-service:8082/api/products
+
